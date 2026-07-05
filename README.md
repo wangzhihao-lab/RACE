@@ -96,15 +96,16 @@ RACE/
 
 ## Models and datasets
 
-| Role | Hugging Face ID |
-|---|---|
-| Edge (primary) | `microsoft/Phi-3-medium-4k-instruct` |
-| Edge (secondary) | `mistralai/Mistral-7B-Instruct-v0.3` |
-| Benchmark | `cais/mmlu` |
-| Benchmark | `mandarjoshi/trivia_qa` |
+| Role | Hugging Face ID | Pinned revision |
+|---|---|---|
+| Edge (primary) | `microsoft/Phi-3-medium-4k-instruct` | `48d87cd5e0523b430d77e93becd3655cd6897230` |
+| Edge (secondary) | `mistralai/Mistral-7B-Instruct-v0.3` | `c170c708c41dac9275d15a8fff4eca08d52bab71` |
+| Benchmark | `cais/mmlu` | `c30699e8356da336a370243923dbaf21066bb9fe` |
+| Benchmark | `mandarjoshi/trivia_qa` | `0f7faf33a3908546c6fd5b73a660e0f8ff173c2f` |
 
-Dependency versions (including `transformers` and `datasets`, which fix the default model/dataset
-revisions) are pinned in [`requirements-frozen.txt`](requirements-frozen.txt). Calibration uses a
+Pass the revision above as `revision=...` to `from_pretrained` / `load_dataset` to reproduce the
+recorded runs exactly; Python dependency versions are pinned in
+[`requirements-frozen.txt`](requirements-frozen.txt). Calibration uses a
 500-sample split disjoint from the 2,000-sample test stream of each benchmark.
 
 **Random seeds:** `{42, 123, 456, 789, 1024, 2048, 3141, 4096, 5555, 6789}`
